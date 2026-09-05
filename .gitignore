@@ -8,7 +8,7 @@ out
 .vercel
 .netlify
 # Large video files
-videos/
+/videos/
 public/work/videos/
 motion designs/
 public/work/motion/
@@ -19,11 +19,12 @@ public/work/motion/
 
 # macOS junk
 ._*
+**/._*
 .DS_Store
 .next/
 
 # Large video files
-videos/
+/videos/
 public/work/videos/
 motion designs/
 public/work/motion/

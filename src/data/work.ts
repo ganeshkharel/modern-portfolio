@@ -50,6 +50,14 @@ function r2FilePath(fileName: string) {
   );
 }
 
+function videoCoverPath(folder: string, fileName: string) {
+  const coverFolder = r2VideoFolders[folder];
+  if (!coverFolder || !videoExtensions.test(fileName)) return undefined;
+
+  const fileBase = fileName.replace(/\.[^.]+$/, "");
+  return `/work/video-covers/${coverFolder}/${encodeURIComponent(fileBase)}.jpg`;
+}
+
 function workPath(folder: string, fileName: string) {
   const r2Folder = r2VideoFolders[folder];
 
@@ -71,7 +79,8 @@ function createCategory(
       title: titleFromFile(file),
       src: workPath(category.folder, file),
       type: videoExtensions.test(file) ? "video" : "image",
-      aspect: category.aspect
+      aspect: category.aspect,
+      cover: videoCoverPath(category.folder, file)
     }));
 
   return {
@@ -92,14 +101,14 @@ export const workCategories: WorkCategory[] = [
     cta: "Open Collection"
     },
     [
+      "AJUU UNI.mp4",
+      "azura draft 1.mp4",
+      "azura vid 1.mp4",
+      "brookside collab (VID 2).mp4",
       "OINP REVISED.mp4",
-      "OINP changes.mp4",
       "OINP final 2.mp4",
-      "PSW CAREER FAIR 5.mp4",
       "lmia draft 2.mp4",
-      "psw 6 top 3 reasons .mp4",
       "psw job vid 3.mp4",
-      "super visa final 2.mp4",
       "ugec 3 final.mp4",
       "way to canada final.mp4"
     ]
