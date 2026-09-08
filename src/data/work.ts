@@ -167,7 +167,7 @@ export const workCategories: WorkCategory[] = [
     aspect: "wide",
     cta: "Open Collection"
     },
-    ["1.png", "10.jpg", "2.jpg", "3.png", "4.png", "5.jpg", "6.png", "7.png", "8.png", "9.png"]
+    ["1.png", "10.jpg", "2.jpg", "3.jpg", "4.png", "5.jpg", "6.jpg", "7.png", "8.jpg", "9.png"]
   ),
   createCategory(
     {
@@ -202,11 +202,11 @@ export const workCategories: WorkCategory[] = [
     },
     [
       "5 signs cloud.jpg",
-      "acca jpg.jpg",
       "azura booking post 1.png",
-      "balen poster fina draft.jpg",
       "buddha jayanti.jpg",
       "congratulation pm post.jpg",
+      "efootball design.jpg",
+      "esports poster design_ draft 1.jpg",
       "ganesh edit 1.png",
       "happy new year.jpg",
       "let's grow together.jpg",
@@ -223,15 +223,15 @@ export const workCategories: WorkCategory[] = [
       cta: "Open Collection"
     },
     [
-      "TRYOUT POSTER.jpg",
+      "balen poster fina draft.jpg",
       "challenge day 2.jpg",
       "challenge design 3.jpg",
-      "challenge design 3.png",
       "challenge design 4.jpg",
+      "match day france vs spain.jpg",
+      "match day norway vs england.jpg",
       "portfolio design 1.jpg",
       "poster rupak.png",
-      "rohan dhungel poster.jpg",
-      "supersonic sunday final flyer.png",
+      "rabindra dhant final (rtr s5).jpg",
       "worldcupp-1.jpg"
     ]
   ),
