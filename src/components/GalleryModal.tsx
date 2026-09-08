@@ -110,7 +110,6 @@ export function GalleryModal({
                   ) : (
                     <img src={item.src} alt={item.title} loading="lazy" />
                   )}
-                  <span className="tile-label">{item.title}</span>
                 </button>
               ))}
             </div>
@@ -164,12 +163,6 @@ export function GalleryModal({
                   >
                     <ChevronRight size={22} />
                   </button>
-                  <div className="preview-footer">
-                    <strong>{activeItem.title}</strong>
-                    <a href="#contact" onClick={onClose}>
-                      Contact Me
-                    </a>
-                  </div>
                 </motion.div>
               </motion.div>
             )}

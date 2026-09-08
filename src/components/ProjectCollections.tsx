@@ -1,6 +1,6 @@
 "use client";
 
-import { Play, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Volume2, VolumeX, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WorkCategory, WorkItem, workCategories } from "@/data/work";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,68 @@ function videoType(src: string) {
 
 function categoryLabel(item: WorkItem) {
   return workCategories.find((category) => category.items.some((work) => work.id === item.id))?.name ?? "Video";
+}
+
+function DesignPreview({
+  items,
+  activeIndex,
+  onClose,
+  onSelect
+}: {
+  items: WorkItem[];
+  activeIndex: number | null;
+  onClose: () => void;
+  onSelect: (index: number) => void;
+}) {
+  const activeItem = activeIndex === null ? null : items[activeIndex];
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (!activeItem) return;
+      const currentIndex = activeIndex ?? 0;
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowRight") onSelect((currentIndex + 1) % items.length);
+      if (event.key === "ArrowLeft") onSelect((currentIndex - 1 + items.length) % items.length);
+    }
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [activeIndex, activeItem, items.length, onClose, onSelect]);
+
+  useEffect(() => {
+    document.body.classList.toggle("modal-open", Boolean(activeItem));
+    return () => document.body.classList.remove("modal-open");
+  }, [activeItem]);
+
+  if (!activeItem) return null;
+
+  const currentIndex = activeIndex ?? 0;
+
+  return (
+    <div className="design-preview-layer">
+      <button className="design-preview-backdrop" onClick={onClose} aria-label="Close design preview" />
+      <div className="design-preview-frame">
+        <button className="icon-button design-preview-close" onClick={onClose} aria-label="Close design preview">
+          <X size={20} />
+        </button>
+        <button
+          className="icon-button design-preview-nav left"
+          onClick={() => onSelect((currentIndex - 1 + items.length) % items.length)}
+          aria-label="Previous design"
+        >
+          <ChevronLeft size={22} />
+        </button>
+        <img src={activeItem.src} alt={activeItem.title} />
+        <button
+          className="icon-button design-preview-nav right"
+          onClick={() => onSelect((currentIndex + 1) % items.length)}
+          aria-label="Next design"
+        >
+          <ChevronRight size={22} />
+        </button>
+      </div>
+    </div>
+  );
 }
 
 function VideoShowcase({ videos }: { videos: WorkItem[] }) {
@@ -72,7 +134,6 @@ function VideoShowcase({ videos }: { videos: WorkItem[] }) {
               aria-label={`Play ${item.title}`}
             >
               {item.cover ? <img src={item.cover} alt="" loading="lazy" /> : <span className="video-cover-fallback" />}
-              <span>{item.title}</span>
             </button>
           ))}
         </div>
@@ -115,7 +176,6 @@ function VideoShowcase({ videos }: { videos: WorkItem[] }) {
               aria-label={`Play ${item.title}`}
             >
               {item.cover ? <img src={item.cover} alt="" loading="lazy" /> : <span className="video-cover-fallback" />}
-              <span>{item.title}</span>
             </button>
           ))}
         </div>
@@ -135,7 +195,15 @@ function VideoShowcase({ videos }: { videos: WorkItem[] }) {
   );
 }
 
-function DesignRail({ category, index }: { category: WorkCategory; index: number }) {
+function DesignRail({
+  category,
+  index,
+  onOpenDesign
+}: {
+  category: WorkCategory;
+  index: number;
+  onOpenDesign: (item: WorkItem) => void;
+}) {
   const railItems = useMemo(() => [...category.items, ...category.items], [category.items]);
   const [active, setActive] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
@@ -184,10 +252,14 @@ function DesignRail({ category, index }: { category: WorkCategory; index: number
       <div className="design-rail" style={{ ["--rail-duration" as string]: `${34 + index * 5}s` }}>
         <div className="design-track">
           {railItems.map((item, itemIndex) => (
-            <article className={cn("design-card", designAspectClass[item.aspect])} key={`${item.id}-${itemIndex}`}>
+            <button
+              className={cn("design-card", designAspectClass[item.aspect])}
+              key={`${item.id}-${itemIndex}`}
+              onClick={() => onOpenDesign(item)}
+              aria-label={`Open ${item.title}`}
+            >
               <img src={item.src} alt={item.title} loading="lazy" />
-              <div className="design-card-label">{item.title}</div>
-            </article>
+            </button>
           ))}
         </div>
       </div>
@@ -196,12 +268,15 @@ function DesignRail({ category, index }: { category: WorkCategory; index: number
 }
 
 export function ProjectCollections() {
+  const [activeDesignId, setActiveDesignId] = useState<string | null>(null);
   const videoItems = workCategories
     .filter((category) => category.id === "videos")
     .flatMap((category) => category.items)
     .filter((item) => item.type === "video");
 
   const designCategories = workCategories.filter((category) => category.items.some((item) => item.type === "image"));
+  const designItems = designCategories.flatMap((category) => category.items).filter((item) => item.type === "image");
+  const activeDesignIndex = activeDesignId ? designItems.findIndex((item) => item.id === activeDesignId) : -1;
 
   return (
     <section id="projects" className="section projects-section">
@@ -214,9 +289,16 @@ export function ProjectCollections() {
 
       <div className="design-showcase" aria-label="Design work showcase">
         {designCategories.map((category, index) => (
-          <DesignRail category={category} index={index} key={category.id} />
+          <DesignRail category={category} index={index} key={category.id} onOpenDesign={(item) => setActiveDesignId(item.id)} />
         ))}
       </div>
+
+      <DesignPreview
+        items={designItems}
+        activeIndex={activeDesignIndex >= 0 ? activeDesignIndex : null}
+        onClose={() => setActiveDesignId(null)}
+        onSelect={(index) => setActiveDesignId(designItems[index]?.id ?? null)}
+      />
     </section>
   );
 }
