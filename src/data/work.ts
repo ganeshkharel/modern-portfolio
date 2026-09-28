@@ -129,7 +129,7 @@ export const workCategories: WorkCategory[] = [
       "c4k esports.png",
       "doko chews.png",
       "genz barbershop logo-02.png",
-      "koseli dairy.png",
+      "the chiya yard.png",
       "logo bhawanika-01.png",
       "logo png white.png",
       "quark creation-01.png"
