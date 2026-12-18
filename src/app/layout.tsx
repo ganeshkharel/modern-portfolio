@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Ganesh Kharel | Creative Portfolio",
   description:
     "Premium portfolio of Ganesh Kharel, graphic designer, video editor, motion designer, and creative digital marketer.",
+  other: {
+    "p:domain_verify": "1a652ff43ad71765ec3303cba9115198"
+  },
   openGraph: {
     title: "Ganesh Kharel | Make it clean. Make it convert.",
     description:
