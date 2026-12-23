@@ -204,7 +204,7 @@ function VideoShowcase({ videos, motion = false }: { videos: WorkItem[]; motion?
       </div>
       <div className="film-scroll" ref={railRef} role="region" aria-label={motion ? "Swipeable motion videos" : "Swipeable featured videos"} tabIndex={0}>
         {[...videos, ...videos, ...videos].map((item, index) => {
-          const cover = !motion || ["motion-1", "motion-6", "motion-8"].includes(item.id) ? item.cover : undefined;
+          const cover = !motion || ["motion-7", "motion-9"].includes(item.id) ? item.cover : undefined;
           const active = index === activeIndex;
           return (
             <div className={cn("film-card", active && "is-active")} key={`${item.id}-${index}`}>
@@ -215,7 +215,9 @@ function VideoShowcase({ videos, motion = false }: { videos: WorkItem[]; motion?
               ) : (
                 <button className="film-poster" onClick={() => select(index)} aria-label={`Play ${item.title}`} tabIndex={index < count || index >= count * 2 ? -1 : 0}>
                   {cover ? <img src={cover} alt="" loading="lazy" /> : (
-                    <span className="film-placeholder"><Play size={32} /><span>{item.title}</span></span>
+                    <video className="film-preview-frame" muted playsInline preload="metadata" aria-hidden="true" onLoadedMetadata={(event) => { const video = event.currentTarget; video.currentTime = Math.min(1, video.duration / 2 || 0.1); }}>
+                      <source src={item.src} type={videoType(item.src)} />
+                    </video>
                   )}
                   <span className="film-play" aria-hidden="true"><Play size={20} fill="currentColor" /></span>
                 </button>

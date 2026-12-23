@@ -16,9 +16,9 @@ export function Hero() {
     if (el && matchMedia("(max-width: 760px)").matches) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
   }, []);
   return <section id="top" className="hero-section">
+    <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}><defs><linearGradient id="service-icon-light" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#77716c" /><stop offset="45%" stopColor="#39332e" /><stop offset="100%" stopColor="#080604" /></linearGradient></defs></svg>
     <div className="mesh" aria-hidden="true" /><div className="grain" aria-hidden="true" />
     <div className="hero-copy">
-      <span className="status-pill"><i />Open for new projects</span>
       <h1><span>Crafted to look <em>good.</em></span><span>Built to <em>work.</em></span></h1>
       <p className="hero-tagline">Video, motion and design for brands and creators<br className="desktop-break" /> who want to be taken seriously.</p>
       <div className="hero-actions"><a href="#projects" className="button primary">See My Work <ArrowDown size={16} /></a><a href={whatsappHref} className="button button-outline" target="_blank" rel="noreferrer">WhatsApp Me <ArrowUpRight size={16} /></a></div>

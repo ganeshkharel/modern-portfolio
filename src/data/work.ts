@@ -54,6 +54,12 @@ function videoCoverPath(folder: string, fileName: string) {
   const coverFolder = r2VideoFolders[folder];
   if (!coverFolder || !videoExtensions.test(fileName)) return undefined;
 
+  if (folder === "/work/videos/" && ![
+    "azura vid 1.mp4", "brookside collab (VID 2).mp4", "psw job vid 3.mp4", "ugec 3 final.mp4"
+  ].includes(fileName)) return undefined;
+
+  if (folder === "/work/motion/" && ["FOOTBALL.mp4", "announcement.mp4"].includes(fileName)) return undefined;
+
   const fileBase = fileName.replace(/\.[^.]+$/, "");
   return `/work/video-covers/${coverFolder}/${encodeURIComponent(fileBase)}.jpg`;
 }
@@ -101,16 +107,14 @@ export const workCategories: WorkCategory[] = [
     cta: "Open Collection"
     },
     [
-      "AJUU UNI.mp4",
-      "azura draft 1.mp4",
+      "PIZZA WEEK ANNOUNCEMENT.mp4",
       "azura vid 1.mp4",
       "brookside collab (VID 2).mp4",
-      "OINP REVISED.mp4",
-      "OINP final 2.mp4",
-      "lmia draft 2.mp4",
+      "cyprus vid final 2.mp4",
+      "gopanora saas final.mp4",
+      "motion final gigway.mp4",
       "psw job vid 3.mp4",
-      "ugec 3 final.mp4",
-      "way to canada final.mp4"
+      "ugec 3 final.mp4"
     ]
   ),
   createCategory(
@@ -145,17 +149,16 @@ export const workCategories: WorkCategory[] = [
     cta: "Open Collection"
     },
     [
-      "(mansi gif) Too tired to Cook Today.mp4",
+      "FOOTBALL.mp4",
       "IT'S DESI TIME.mp4",
       "KABULI CHANA.mp4",
       "Turning reach into results..mov",
+      "announcement.mp4",
       "coming soon amaron.mp4",
       "fifa ad awai.mp4",
       "indra jatra mero nep.mp4",
       "mansi gif 12th aug 2.mp4",
-      "meet our team final 2.mp4",
-      "sg motion final.mp4",
-      "utsav shoes motion.mov"
+      "meet our team final 2.mp4"
     ]
   ),
   createCategory(
