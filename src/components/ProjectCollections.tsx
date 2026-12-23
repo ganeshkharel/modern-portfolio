@@ -204,7 +204,7 @@ function VideoShowcase({ videos, motion = false }: { videos: WorkItem[]; motion?
       </div>
       <div className="film-scroll" ref={railRef} role="region" aria-label={motion ? "Swipeable motion videos" : "Swipeable featured videos"} tabIndex={0}>
         {[...videos, ...videos, ...videos].map((item, index) => {
-          const cover = !motion || ["motion-7", "motion-9"].includes(item.id) ? item.cover : undefined;
+          const cover = !motion || ["fifa ad awai.mp4", "mansi gif 12th aug 2.mp4"].some(file => decodeURIComponent(item.src).endswith(file)) ? item.cover : undefined;
           const active = index === activeIndex;
           return (
             <div className={cn("film-card", active && "is-active")} key={`${item.id}-${index}`}>
