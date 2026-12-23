@@ -151,7 +151,6 @@ export const workCategories: WorkCategory[] = [
     [
       "FOOTBALL.mp4",
       "KABULI CHANA.mp4",
-      "Turning reach into results..mov",
       "announcement.mp4",
       "coming soon amaron.mp4",
       "fifa ad awai.mp4",
